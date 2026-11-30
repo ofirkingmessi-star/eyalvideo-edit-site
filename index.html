@@ -23,13 +23,13 @@
 :root{--bg1:#240076;--bg2:#0e0420;--ink:#fbf8ff;--mute:#c9bfdc;--pink:#f57cff;--deep:#1b0645;
  --h1:clamp(42px,11.6vw,76px);--tx:clamp(17px,4.6vw,19px);
  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px;
- --cw:clamp(140px,38vw,190px)}
+ --cw:clamp(104px,min(38vw,(100vh - 460px) * .5625),190px);--cw:clamp(104px,min(38vw,(100svh - 460px) * .5625),190px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font:400 var(--tx)/1.65 Heebo,system-ui,sans-serif;color:var(--ink);background:var(--bg2);overflow-x:hidden}
-.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg1) 0%,#16034a 45%,var(--bg2) 100%);padding:var(--s3) 0 var(--s4)}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg1) 0%,#16034a 45%,var(--bg2) 100%);padding:var(--s2) 0 var(--s3)}
 /* הספרייה: כרטיסי לפני ← אחרי שזזים לצד */
-.lib{position:relative;overflow:hidden;padding-top:var(--s4)}
+.lib{position:relative;overflow:hidden;padding-top:var(--s3);direction:ltr}
 .track{display:flex;gap:var(--s4);align-items:flex-start;width:max-content;direction:ltr;animation:slide 59s linear infinite}
 @keyframes slide{to{transform:translateX(calc(-1 * (var(--cw) * 10 + var(--s1) * 4 + var(--s4) * 6)))}}
 .pair{display:flex;flex-direction:row-reverse;gap:var(--s1);flex:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -50,12 +50,12 @@ body.open{overflow:hidden}
 .card.aft{border-color:var(--pink)}
 .card.aft .tag{background:var(--pink);color:var(--deep)}
 /* החתימה שלו, Eyal, עוברת על תחתית הכרטיסים כמו ברילס שלו */
-.sig{position:relative;z-index:2;margin:calc(var(--cw) * -0.3) auto 0;text-align:center;direction:ltr;font:700 clamp(96px,30vw,176px)/.8 Fredoka,sans-serif;letter-spacing:-.02em;color:var(--pink);text-shadow:0 6px 0 var(--deep),0 10px 28px rgba(0,0,0,.55)}
-.copy{width:100%;max-width:1120px;margin:0 auto;padding:var(--s4) 20px 0}
+.sig{position:relative;z-index:2;margin:calc(var(--cw) * -0.3) auto 0;text-align:center;direction:ltr;font:700 clamp(80px,25vw,176px)/.8 Fredoka,sans-serif;letter-spacing:-.02em;color:var(--pink);text-shadow:0 6px 0 var(--deep),0 10px 28px rgba(0,0,0,.55)}
+.copy{width:100%;max-width:1120px;margin:0 auto;padding:var(--s3) 20px 0}
 h1{font:400 var(--h1)/1.02 Secular,Heebo,sans-serif;letter-spacing:-.015em}
 h1 small{display:block;font-size:.68em;line-height:1.1;color:var(--mute);margin-top:var(--s1)}
-.lead{margin-top:var(--s3);font-size:clamp(18px,4.9vw,21px);line-height:1.6;color:var(--mute);max-width:34em}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:var(--s4);height:60px;width:100%;max-width:420px;border-radius:12px;background:#fff;color:var(--deep);font:700 18px/1 Heebo,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .15s}
+.lead{margin-top:var(--s2);font-size:clamp(18px,4.9vw,21px);line-height:1.6;color:var(--mute);max-width:34em}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:var(--s3);height:60px;width:100%;max-width:420px;border-radius:12px;background:#fff;color:var(--deep);font:700 18px/1 Heebo,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .15s}
 .btn:active{transform:translateY(1px)}
 .btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .btn svg{width:22px;height:22px;flex:none}
