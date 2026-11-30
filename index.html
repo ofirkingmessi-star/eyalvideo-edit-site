@@ -23,16 +23,27 @@
 :root{--bg1:#240076;--bg2:#0e0420;--ink:#fbf8ff;--mute:#c9bfdc;--pink:#f57cff;--deep:#1b0645;
  --h1:clamp(42px,11.6vw,76px);--tx:clamp(17px,4.6vw,19px);
  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px;
- --cw:clamp(126px,34vw,190px)}
+ --cw:clamp(140px,38vw,190px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font:400 var(--tx)/1.65 Heebo,system-ui,sans-serif;color:var(--ink);background:var(--bg2);overflow-x:hidden}
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg1) 0%,#16034a 45%,var(--bg2) 100%);padding:var(--s3) 0 var(--s4)}
 /* הספרייה: כרטיסי לפני ← אחרי שזזים לצד */
-.lib{position:relative;overflow:hidden;padding-top:var(--s5)}
-.track{display:flex;gap:var(--s4);align-items:flex-start;width:max-content;direction:ltr;animation:slide 46s linear infinite}
-@keyframes slide{to{transform:translateX(calc(-4 * (var(--cw) * 2 + var(--s1) + var(--s4))))}}
-.pair{display:flex;flex-direction:row-reverse;gap:var(--s1);flex:none}
+.lib{position:relative;overflow:hidden;padding-top:var(--s4)}
+.track{display:flex;gap:var(--s4);align-items:flex-start;width:max-content;direction:ltr;animation:slide 59s linear infinite}
+@keyframes slide{to{transform:translateX(calc(-1 * (var(--cw) * 10 + var(--s1) * 4 + var(--s4) * 6)))}}
+.pair{display:flex;flex-direction:row-reverse;gap:var(--s1);flex:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pair:focus-visible{outline:3px solid var(--pink);outline-offset:4px;border-radius:16px}
+.track:hover{animation-play-state:paused}
+/* הריל המלא עם קול, במסך מלא */
+.ov{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center}
+.ov[hidden]{display:none}
+.ov video{width:100%;height:100%;object-fit:contain;background:#000}
+.ov .x{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ov .x svg{width:22px;height:22px}
+.ov .x:focus-visible{outline:3px solid var(--pink)}
+body.open .track{animation-play-state:paused}
+body.open{overflow:hidden}
 .card{position:relative;flex:none;width:var(--cw);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;border:2px solid #4a3a66;transition:border-color .25s}
 .card video{display:block;width:100%;height:100%;object-fit:cover}
 .tag{position:absolute;top:8px;left:50%;transform:translateX(-50%);direction:rtl;font:400 14px/1 Secular,Heebo,sans-serif;padding:6px 10px 5px;border-radius:8px;white-space:nowrap;background:#2a1d3f;color:#e9e3f2}
@@ -65,22 +76,30 @@ h1 small{display:block;font-size:.68em;line-height:1.1;color:var(--mute);margin-
 <section class="hero" aria-labelledby="t">
  <div class="lib" role="region" aria-label="עבודות של אייל: הגלם לפני העריכה, וליד אותו רגע אחרי העריכה">
   <div class="track" id="track">
-   <div class="pair"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b1.webp" src="p/b1.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a1.webp" src="p/a1.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b2.webp" src="p/b2.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a2.webp" src="p/a2.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b3.webp" src="p/b3.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a3.webp" src="p/a3.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b4.webp" src="p/b4.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a4.webp" src="p/a4.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair" aria-hidden="true"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b1.webp" src="p/b1.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a1.webp" src="p/a1.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair" aria-hidden="true"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b2.webp" src="p/b2.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a2.webp" src="p/a2.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair" aria-hidden="true"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b3.webp" src="p/b3.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a3.webp" src="p/a3.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair" aria-hidden="true"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b4.webp" src="p/b4.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a4.webp" src="p/a4.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair" aria-hidden="true"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b1.webp" src="p/b1.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a1.webp" src="p/a1.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair" aria-hidden="true"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b2.webp" src="p/b2.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a2.webp" src="p/a2.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair" aria-hidden="true"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b3.webp" src="p/b3.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a3.webp" src="p/a3.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair" aria-hidden="true"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b4.webp" src="p/b4.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a4.webp" src="p/a4.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair" aria-hidden="true"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b1.webp" src="p/b1.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a1.webp" src="p/a1.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair" aria-hidden="true"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b2.webp" src="p/b2.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a2.webp" src="p/a2.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair" aria-hidden="true"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b3.webp" src="p/b3.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a3.webp" src="p/a3.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
-   <div class="pair" aria-hidden="true"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b4.webp" src="p/b4.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a4.webp" src="p/a4.mp4"></video><span class="tag">אחרי עריכה</span></div></div>
+   <button type="button" class="pair" data-full="r/r1.mp4" aria-label="לצפות בריל המלא עם קול"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b1.webp" src="p/b1.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a1.webp" src="p/a1.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r5.mp4" aria-label="לצפות בריל המלא עם קול"><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a5.webp" src="p/a5.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r2.mp4" aria-label="לצפות בריל המלא עם קול"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b2.webp" src="p/b2.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a2.webp" src="p/a2.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r3.mp4" aria-label="לצפות בריל המלא עם קול"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b3.webp" src="p/b3.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a3.webp" src="p/a3.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r6.mp4" aria-label="לצפות בריל המלא עם קול"><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a6.webp" src="p/a6.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r4.mp4" aria-label="לצפות בריל המלא עם קול"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b4.webp" src="p/b4.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a4.webp" src="p/a4.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r1.mp4" aria-hidden="true" tabindex="-1"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b1.webp" src="p/b1.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a1.webp" src="p/a1.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r5.mp4" aria-hidden="true" tabindex="-1"><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a5.webp" src="p/a5.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r2.mp4" aria-hidden="true" tabindex="-1"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b2.webp" src="p/b2.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a2.webp" src="p/a2.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r3.mp4" aria-hidden="true" tabindex="-1"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b3.webp" src="p/b3.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a3.webp" src="p/a3.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r6.mp4" aria-hidden="true" tabindex="-1"><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a6.webp" src="p/a6.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r4.mp4" aria-hidden="true" tabindex="-1"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b4.webp" src="p/b4.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a4.webp" src="p/a4.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r1.mp4" aria-hidden="true" tabindex="-1"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b1.webp" src="p/b1.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a1.webp" src="p/a1.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r5.mp4" aria-hidden="true" tabindex="-1"><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a5.webp" src="p/a5.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r2.mp4" aria-hidden="true" tabindex="-1"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b2.webp" src="p/b2.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a2.webp" src="p/a2.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r3.mp4" aria-hidden="true" tabindex="-1"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b3.webp" src="p/b3.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a3.webp" src="p/a3.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r6.mp4" aria-hidden="true" tabindex="-1"><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a6.webp" src="p/a6.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r4.mp4" aria-hidden="true" tabindex="-1"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b4.webp" src="p/b4.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a4.webp" src="p/a4.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r1.mp4" aria-hidden="true" tabindex="-1"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b1.webp" src="p/b1.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a1.webp" src="p/a1.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r5.mp4" aria-hidden="true" tabindex="-1"><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a5.webp" src="p/a5.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r2.mp4" aria-hidden="true" tabindex="-1"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b2.webp" src="p/b2.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a2.webp" src="p/a2.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r3.mp4" aria-hidden="true" tabindex="-1"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b3.webp" src="p/b3.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a3.webp" src="p/a3.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r6.mp4" aria-hidden="true" tabindex="-1"><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a6.webp" src="p/a6.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
+   <button type="button" class="pair" data-full="r/r4.mp4" aria-hidden="true" tabindex="-1"><div class="card"><video muted loop playsinline preload="metadata" poster="p/b4.webp" src="p/b4.mp4"></video><span class="tag">לפני עריכה</span></div><div class="card aft"><video muted loop playsinline preload="metadata" poster="p/a4.webp" src="p/a4.mp4"></video><span class="tag">אחרי עריכה</span></div></button>
   </div>
  </div>
  <div class="sig" role="img" aria-label="Eyal">Eyal</div>
@@ -91,20 +110,49 @@ h1 small{display:block;font-size:.68em;line-height:1.1;color:var(--mute);margin-
  </div>
 </section>
 </main>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="הריל המלא"><button class="x" id="ovx" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><video id="ovv" controls playsinline preload="none"></video></div>
 <script>
-/* כל זוג: "אחרי" מוביל, ו"לפני" נצמד אליו באותו רגע בדיבור. מתנגן רק כשהזוג על המסך */
+/* 1. כל זוג: "אחרי" מוביל, ו"לפני" נצמד אליו באותו רגע. מתנגן רק כשהוא על המסך */
 (function(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;   /* הפוסטרים נשארים */
  [].forEach.call(document.querySelectorAll('.pair'),function(p){
-  var v=p.querySelectorAll('video'),b=v[0],a=v[1];
-  function sync(){if(Math.abs(b.currentTime-a.currentTime)>.12)b.currentTime=a.currentTime}
-  a.addEventListener('timeupdate',sync);a.addEventListener('seeked',sync);
-  a.addEventListener('play',function(){sync();b.play().catch(function(){})});
-  a.addEventListener('pause',function(){b.pause()});
+  var v=p.querySelectorAll('video'),a=v[v.length-1],b=v.length>1?v[0]:null;
+  if(b){
+   var sync=function(){if(Math.abs(b.currentTime-a.currentTime)>.12)b.currentTime=a.currentTime};
+   a.addEventListener('timeupdate',sync);a.addEventListener('seeked',sync);
+   a.addEventListener('play',function(){sync();b.play().catch(function(){})});
+   a.addEventListener('pause',function(){b.pause()});
+  }
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){
-   if(es[0].isIntersecting){a.play().catch(function(){})}else a.pause();
+   if(es[0].isIntersecting&&!document.body.classList.contains('open')){a.play().catch(function(){})}else a.pause();
   },{threshold:.15}).observe(p);
  });
+})();
+/* 2. לחיצה על כרטיס: הריל המקורי המלא, עם קול, במסך מלא. "חזרה" בטלפון סוגרת אותו */
+(function(){
+ var ov=document.getElementById('ov'),v=document.getElementById('ovv'),x=document.getElementById('ovx'),last=null,pushed=false;
+ function stopCards(on){[].forEach.call(document.querySelectorAll('.pair video'),function(c){if(on)c.pause()})}
+ function open(btn){
+  last=btn;v.src=btn.getAttribute('data-full');ov.hidden=false;document.body.classList.add('open');stopCards(true);
+  v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});
+  var fs=ov.requestFullscreen||ov.webkitRequestFullscreen;if(fs){try{var r=fs.call(ov);if(r&&r.catch)r.catch(function(){})}catch(e){}}
+  try{history.pushState({ov:1},'');pushed=true}catch(e){}
+  x.focus();
+ }
+ function close(fromPop){
+  if(ov.hidden)return;
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});
+  v.pause();v.removeAttribute('src');v.load();ov.hidden=true;document.body.classList.remove('open');
+  if(pushed&&!fromPop){pushed=false;try{history.back()}catch(e){}}else pushed=false;
+  if(last)last.focus({preventScroll:true});
+  if('IntersectionObserver' in window)[].forEach.call(document.querySelectorAll('.pair'),function(p){var r=p.getBoundingClientRect();if(r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight){var a=p.querySelectorAll('video');a[a.length-1].play().catch(function(){})}});
+ }
+ document.getElementById('track').addEventListener('click',function(e){var b=e.target.closest('.pair');if(b)open(b)});
+ x.addEventListener('click',function(){close(false)});
+ v.addEventListener('ended',function(){close(false)});
+ addEventListener('popstate',function(){close(true)});
+ addEventListener('keydown',function(e){if(e.key==='Escape')close(false)});
+ document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&!ov.hidden)close(false)});
 })();
 </script>
 </body>
