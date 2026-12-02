@@ -82,8 +82,13 @@ h1 small{display:block;font-size:.68em;line-height:1.1;color:var(--mute);margin-
  .work.solo .card.aft{flex:0 0 66%}
  .work .hint{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:var(--s1);font-size:15px;color:var(--mute)}
  .work .hint svg{width:16px;height:16px;color:var(--pink)}
- .sig{margin:var(--s2) auto 0;font-size:clamp(64px,19vw,96px)}
- .copy{padding-top:var(--s2)}
+ /* הסדר בטלפון: Eyal, הכותרת (מה הוא עושה), מיד מתחת העבודה, ואז השורה והכפתור */
+ .copy{display:contents}
+ .sig{order:1;margin:var(--s2) auto 0;font-size:clamp(64px,19vw,96px)}
+ .copy h1{order:2;margin:var(--s2) 20px 0}
+ .one{order:3}
+ .copy .lead{order:4;margin:var(--s3) 20px 0}
+ .copy .btn{order:5;width:auto;margin:var(--s3) 20px 0}
  .more{display:block;padding:var(--s5) 20px var(--s6);background:var(--bg2)}
  h2{font:400 clamp(30px,8vw,40px)/1.06 Secular,Heebo,sans-serif;letter-spacing:-.01em}
  h2 small{display:block;font:400 17px/1.5 Heebo,sans-serif;color:var(--mute);margin-top:var(--s1)}
